@@ -1,5 +1,4 @@
-import React, { useContext, useEffect } from 'react'
-import { DoctorContext } from './context/DoctorContext'
+import React, { useContext } from 'react'
 import { AdminContext } from './context/AdminContext'
 import { Route, Routes, Navigate, useLocation } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
@@ -12,19 +11,14 @@ import AllAppointments from './pages/Admin/AllAppointments'
 import AddDoctor from './pages/Admin/AddDoctor'
 import DoctorsList from './pages/Admin/DoctorsList'
 import Login from './pages/Login'
-import DoctorAppointments from './pages/Doctor/DoctorAppointments'
-import DoctorDashboard from './pages/Doctor/DoctorDashboard'
-import DoctorProfile from './pages/Doctor/DoctorProfile'
 
 const App = () => {
-  const { dToken } = useContext(DoctorContext)
   const { aToken } = useContext(AdminContext)
   const location = useLocation()
 
-  // Redirect "/" to the proper dashboard
-  if (location.pathname === '/') {
-    if (aToken) return <Navigate to="/admin-dashboard" replace />
-    if (dToken) return <Navigate to="/doctor-dashboard" replace />
+  // Redirect "/" to the admin dashboard when logged in
+  if (location.pathname === '/' && aToken) {
+    return <Navigate to="/admin-dashboard" replace />
   }
 
   // Admin layout and routes
@@ -47,26 +41,7 @@ const App = () => {
     )
   }
 
-  // Doctor layout and routes
-  if (dToken) {
-    return (
-      <div className='bg-[#F8F9FD]'>
-        <ToastContainer />
-        <Navbar />
-        <div className='flex items-start'>
-          <Sidebar />
-          <Routes>
-            <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-            <Route path="/doctor-appointments" element={<DoctorAppointments />} />
-            <Route path="/doctor-profile" element={<DoctorProfile />} />
-            <Route path="*" element={<Navigate to="/doctor-dashboard" />} />
-          </Routes>
-        </div>
-      </div>
-    )
-  }
-
-  // No one is logged in
+  // Not logged in
   return (
     <>
       <ToastContainer />

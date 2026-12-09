@@ -3,7 +3,6 @@ import appointmentModel from "../models/appointmentModel.js";
 import doctorModel from "../models/doctorModel.js";
 import bcrypt from "bcrypt";
 import validator from "validator";
-import { v2 as cloudinary } from "cloudinary";
 import userModel from "../models/userModel.js"
 
 // API for admin login
@@ -29,8 +28,7 @@ const loginAdmin = async (req, res) => {
 // API for adding Doctor
 const addDoctor = async (req, res) => {
   try {
-    const { name, email, password, speciality, degree, experience, about, fees, address } = req.body;
-    const imageFile = req.file;
+    const { name, email, password, speciality, degree, experience, about, fees, address, image } = req.body;
 
     if (!name || !email || !password || !speciality || !degree || !experience || !about || !fees || !address) {
       return res.status(400).json({ success: false, message: "Missing Details" });
@@ -40,15 +38,20 @@ const addDoctor = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please enter a valid email" });
     }
 
+    const existingDoctor = await doctorModel.findOne({ email: email.toLowerCase() });
+    if (existingDoctor) {
+      return res.status(400).json({ success: false, message: "A doctor with this email already exists in the system" });
+    }
+
     if (password.length < 8) {
-      return res.status(400).json({ success: false, message: "Please enter a strong password" });
+      return res.status(400).json({ success: false, message: "Please enter a strong password (minimum 8 characters)" });
     }
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: "image" });
-    const imageUrl = imageUpload.secure_url;
+    const imageUrl = image?.trim() || "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300";
+    const parsedAddress = typeof address === "string" ? JSON.parse(address) : address;
 
     const doctorData = {
       name,
@@ -60,7 +63,7 @@ const addDoctor = async (req, res) => {
       experience,
       about,
       fees,
-      address: JSON.parse(address),
+      address: parsedAddress,
       date: Date.now()
     };
 
@@ -78,11 +81,17 @@ const addDoctor = async (req, res) => {
 // API for appointment cancellation
 const appointmentCancel = async (req, res) => {
     try {
-
         const { appointmentId } = req.body
-        const appointmentData = await appointmentModel.findById(appointmentId)
 
-        
+        if (!appointmentId) {
+            return res.json({ success: false, message: 'Appointment ID required' })
+        }
+
+        const appointmentData = await appointmentModel.findById(appointmentId)
+        if (!appointmentData) {
+            return res.json({ success: false, message: 'Appointment not found' })
+        }
+
         await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
 
         // releasing doctor slot 
@@ -90,11 +99,11 @@ const appointmentCancel = async (req, res) => {
 
         const doctorData = await doctorModel.findById(docId)
 
-        let slots_booked = doctorData.slots_booked
-
-        slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
-
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        if (doctorData && doctorData.slots_booked && doctorData.slots_booked[slotDate]) {
+            let slots_booked = doctorData.slots_booked
+            slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
+            await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        }
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 

@@ -1,30 +1,24 @@
 import React, { useContext } from 'react'
 import { assets } from '../assets/assets'
-import { DoctorContext } from '../context/DoctorContext'
 import { AdminContext } from '../context/AdminContext'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 const Navbar = () => {
-  const { dToken, setDToken } = useContext(DoctorContext)
   const { aToken, setAToken } = useContext(AdminContext)
   const navigate = useNavigate()
   const location = useLocation()
 
   const logout = () => {
     navigate('/')
-    dToken && setDToken('')
-    dToken && localStorage.removeItem('dToken')
     aToken && setAToken('')
     aToken && localStorage.removeItem('aToken')
   }
 
   const goToUserPanel = () => {
-    window.location.href = 'https://appointy-roan.vercel.app/'
+    window.location.href = import.meta.env.VITE_FRONTEND_URL || 'http://localhost:5173'
   }
 
-  const isOnDashboard =
-    location.pathname === '/admin-dashboard' ||
-    location.pathname === '/doctor-dashboard'
+  const isOnDashboard = location.pathname === '/admin-dashboard'
 
   return (
     <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b bg-white'>
@@ -40,10 +34,10 @@ const Navbar = () => {
 
         {/* Role Label */}
         <p className='border px-2.5 py-0.5 rounded-full border-gray-500 text-gray-600'>
-          {aToken ? 'Admin' : 'Doctor'}
+          Admin
         </p>
 
-        {/* User Panel Button (visible on both dashboards) */}
+        {/* User Panel Button */}
         {isOnDashboard && (
           <button
             onClick={goToUserPanel}

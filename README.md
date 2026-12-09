@@ -1,168 +1,91 @@
 # MediConnect - Doctor Appointment Web App
 
-**MediConnect** is a full-stack web application designed to make healthcare more accessible by simplifying the process of booking doctor appointments. It offers three levels of login: **Patient**, **Doctor**, and **Admin**, each with distinct features tailored to their roles. The app integrates **online payment gateways (Stripe and Razorpay)** to facilitate seamless and secure payments. Built using the **MERN stack** (MongoDB, Express.js, React.js, and Node.js), MediConnect provides an efficient, user-friendly experience for both patients and healthcare providers.
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React.js
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB
-- **Payment Gateways**: Razorpay
-- **Authentication**: JSON Web Token (JWT)
-
-## 🔑 Key Features
-
-### 1. Three-Level Authentication
-
-- **Patient Login**: 
-  - Patients can sign up, log in, and book appointments with doctors.
-  - Manage appointments (view, cancel, or reschedule).
-  - Secure online payment options available (cash, Stripe, Razorpay).
-  - User profile with editable information (name, email, address, gender, birthday, profile picture).
-
-- **Doctor Login**:
-  - Doctors can log in and manage appointments.
-  - Dashboard displays earnings, number of patients, number of appointments, and latest bookings.
-  - Update profile details (description, fees, address, availability status).
-  - View appointment details (patient info, payment mode, appointment status).
-
-- **Admin Login**:
-  - Admins can create and manage doctor profiles.
-  - Dashboard with analytics: total doctors, total appointments, total patients, and recent bookings.
-  - Add new doctors (image, specialty, degree, experience, address, fees, etc.).
-  - View and manage all appointments (cancel or mark as completed).
-
-## 🏠 Home Page
-
-- Features a user-friendly layout where users can:
-  - **Search for doctors** based on specialties.
-  - **View top doctors** and their profiles.
-  - Explore additional sections: About Us, Delivery Information, Privacy Policy, and Get in Touch.
-- **Footer** includes navigation links: Home, About Us, Delivery Info, Privacy Policy, Contact Us.
-
-## 🩺 All Doctors Page
-
-- Lists all available doctors.
-- Users can **filter doctors by specialty**.
-- Clicking on a doctor's profile redirects to the **Doctor Appointment Page**.
-
-## 📄 About Page
-
-- Provides information about **MediConnect’s vision** and mission.
-- **Why Choose Us** section highlights:
-  - **Efficiency**: Streamlined appointment process.
-  - **Convenience**: Online booking and payment.
-  - **Personalization**: Tailored experience based on user preferences.
-- Footer section with additional links.
-
-## 📞 Contact Page
-
-- Contains **office address** and contact details.
-- Section to explore job opportunities.
-- Footer navigation links.
-
-## 📅 Doctor Appointment Page
-
-- Displays detailed information about the selected doctor:
-  - **Profile picture, qualification, experience**, and a brief description.
-  - **Appointment booking form**: Choose date, time, and payment method.
-  - Online payment options: **Cash, Stripe, or Razorpay**.
-  - **Related doctors** section at the bottom.
-- Users need to **create an account or log in** before booking an appointment.
-
-## 👤 User Profile
-
-- Accessible after login.
-- Users can view and edit their profile:
-  - **Upload profile picture**.
-  - Update **name, email, address, gender, and birthday**.
-- View list of upcoming and past appointments.
-- **Logout** option available.
-
-## 🗄️ Admin Panel
-
-- **Dashboard**:
-  - Displays statistics: **Number of doctors**, **appointments**, **patients**, and **latest bookings**.
-  - Option to **cancel bookings** if needed.
-- **Add Doctor**:
-  - Form to add a new doctor profile (image, specialty, email, password, degree, address, experience, fees, description).
-- **Doctor List**:
-  - View all registered doctors with options to edit or delete profiles.
-- **Appointments**:
-  - List of all appointments including patient name, age, date, time, doctor name, fees.
-  - Admin actions: **Cancel** or **Mark as Completed**.
-
-## 🩺 Doctor Dashboard
-
-- **Earnings Overview**:
-  - Total earnings from completed appointments.
-- **Appointments List**:
-  - View detailed list of patient appointments (name, age, date, time, payment mode, status).
-  - Actions: **Mark appointment as completed** or **Cancel appointment**.
-- **Profile Management**:
-  - Doctors can update their **profile information**, including description, fees, address, and availability status.
-
-## 💳 Payment Integration
-
-- Supports multiple payment methods:
-  - **Cash Payment**
-  - **Razorpay Integration**
-- Ensures a secure and smooth payment experience for users.
-
-## 🌐 Project Setup
-
-To set up and run this project locally:
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/Manju-05/MediConnect.git
-   cd MediConnect
-   ```
-
-2. **Install Dependencies**:
-   ```bash
-   # Backend
-   cd backend && npm install
-
-   # Frontend
-   cd ../frontend && npm install
-
-   # Admin Panel
-   cd ../admin && npm install
-   ```
-
-3. **Environment Variables**:
-   - Create `.env` files in `backend`, `frontend`, and `admin` directories with your MongoDB URI, JWT secret, Cloudinary, and Razorpay/Stripe keys.
-
-4. **Run the Application**:
-   ```bash
-   # In backend directory
-   npm run server
-
-   # In frontend directory
-   npm run dev
-
-   # In admin directory
-   npm run dev
-   ```
-
-## 📦 Folder Structure
-
-```plaintext
-MediConnect/
-├── admin/           # Admin & Doctor Portal (React.js + Vite)
-├── backend/         # API Server (Node.js, Express.js, MongoDB)
-├── frontend/        # Patient Portal (React.js + Vite)
-└── README.md        # Project Documentation
-```
-
-## 🤝 Contributing
-
-We welcome contributions! Please feel free to submit issues, fork the repository, and open pull requests.
-
-
-## 🌟 Acknowledgements
-
-- Thanks to the developers and contributors of MongoDB, Express.js, React.js, Node.js, Stripe, and Razorpay for their fantastic tools and libraries.
+**MediConnect** is a full-stack doctor appointment booking web application built with **React** on the frontend and **Java Spring Boot + MySQL / H2** on the backend. It uses a clean **two-role architecture (Patient & Admin)** so patients can easily browse doctors and book time slots while administrators manage doctors and platform bookings.
 
 ---
+
+## Tech Stack
+
+- **Patient Frontend (`frontend/`):** React 19, Vite, Tailwind CSS, React Router, Axios, React Toastify
+- **Admin Portal (`admin/`):** React 19, Vite, Tailwind CSS, React Router, Axios, React Toastify
+- **Backend API (`backend-springboot/`):** Java 21+, Spring Boot 3.4.3 (Spring Web, Spring Data JPA / Hibernate, `spring-security-crypto` BCrypt, JJWT 0.12.6)
+- **Database:** MySQL (with H2 in-memory MySQL-compatibility mode preconfigured for zero-setup local demos)
+
+*(Note: A simplified legacy Node.js/Express backend is also present in `backend/`.)*
+
+---
+
+## Key Features
+
+### 1. Patient Portal (`frontend/`)
+- **Authentication:** Sign up and log in with BCrypt password hashing and JWT authentication.
+- **Browse & Filter Doctors:** View all doctors and filter by medical specialty (General Physician, Gynecologist, Dermatologist, Pediatricians, Neurologist, Gastroenterologist).
+- **7-Day Slot Booking:** Select a date and available 30-minute time slot (`10:00 AM` – `9:00 PM`). Booked slots are locked to prevent double-booking.
+- **My Appointments:** View booked appointments and cancel upcoming bookings (which automatically releases the doctor's time slot).
+- **My Profile:** View and edit personal details (name, phone, address, gender, date of birth).
+
+### 2. Admin Portal (`admin/`)
+- **Admin Login:** Role-protected JWT authentication.
+- **Dashboard:** View total doctors, total patients, total appointments, and latest bookings.
+- **Add Doctor:** Add new doctors with specialty, degree, experience, fees, address, bio, and optional image URL.
+- **Doctors List:** View all doctors and toggle their availability status.
+- **All Appointments:** View all patient bookings and cancel any appointment (automatically freeing the doctor's slot).
+
+---
+
+## Project Structure
+
+```text
+MediConnect/
+├── frontend/             # Patient React application (Port 5173)
+├── admin/                # Admin React application (Port 5174)
+├── backend-springboot/   # Java Spring Boot REST API (Port 4000)
+│   ├── pom.xml
+│   └── src/main/java/com/mediconnect/
+│       ├── config/       # CORS, BCrypt bean, DataSeeder
+│       ├── controller/   # UserController, DoctorController, AdminController, HealthController
+│       ├── entity/       # User, Doctor, Appointment JPA entities
+│       ├── repository/   # Spring Data JPA repositories
+│       └── util/         # JwtUtil, AuthHelper, JsonUtil
+└── backend/              # Legacy Node.js/Express backend (simplified)
+```
+
+---
+
+## Getting Started (Local Setup)
+
+### 1. Start the Spring Boot Backend (Port 4000)
+By default, `backend-springboot/src/main/resources/application.properties` uses **H2 in-memory MySQL mode** so you can run it immediately without configuring MySQL.
+*(To use persistent MySQL instead, swap the commented `spring.datasource.*` lines in `application.properties` with your MySQL credentials.)*
+
+```bash
+cd backend-springboot
+mvn spring-boot:run
+```
+
+On first startup, `DataSeeder` automatically seeds **4 sample doctors** and a **demo patient account**.
+
+### 2. Start the Patient Frontend (Port 5173)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### 3. Start the Admin Portal (Port 5174)
+```bash
+cd admin
+npm install
+npm run dev -- --port 5174
+```
+
+---
+
+## Demo Credentials
+
+- **Patient Login (`http://localhost:5173/login`):**
+  - Email: `patient@mediconnect.com`
+  - Password: `password123`
+- **Admin Login (`http://localhost:5174/`):**
+  - Email: `admin@mediconnect.com`
+  - Password: `admin12345`
